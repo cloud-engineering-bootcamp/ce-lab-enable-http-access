@@ -1,6 +1,5 @@
 # Lab M2.04 - Enable HTTP Access and Configure Web Server
 
-
 ## Learning Objectives Achieved
 - Configured security groups to allow HTTP traffic
 - Set up Nginx as a reverse proxy
@@ -24,7 +23,7 @@ I updated the security group `week2-web-server-sg` to allow inbound HTTP traffic
   - SSH (port 22) - TCP - from my IP (for management)
   - HTTP (port 80) - TCP - from `0.0.0.0/0`
 
-**Screenshot**: `screenshots/01-security-group-http-rule.png`
+![Security group inbound rules showing HTTP (port 80) and SSH (port 22) allowed, confirming the instance can receive web traffic from the internet.](screenshots/01-security-group-http-rule.png)
 
 ### 2. Application Setup
 I created a simple Node.js Express application:
@@ -38,7 +37,7 @@ npm install express
 Created `index.js` with a basic route returning a success message.
 The application runs on port 8080.
 
-**Screenshot**: `screenshots/03-services-running.png` (shows Node.js process running)
+![Terminal output showing the Node.js application process running, confirming the backend service is active.](screenshots/03-services-running.png)
 
 ### 3. Nginx Installation and Configuration
 Installed Nginx:
@@ -65,9 +64,9 @@ sudo systemctl start nginx
 sudo systemctl status nginx
 ```
 
-**Screenshots**:
-- `screenshots/03-services-running.png` (Nginx master + worker processes)
-- `screenshots/04-curl-test.png` (local testing)
+![Terminal output showing Nginx master and worker processes running, confirming the web server is active.](screenshots/03-services-running.png)
+
+![Terminal output showing a successful local curl test to the application and proxy, confirming requests are being forwarded correctly.](screenshots/04-curl-test.png)
 
 ### 4. Testing
 Local test:
@@ -85,7 +84,7 @@ Result:
 > Hello from ip-172-31-39-117.eu-central-1.compute.internal!
 > You've successfully configured HTTP access
 
-**Screenshot**: `screenshots/02-browser-working-webpage.png`
+![Browser view showing the application successfully loaded through the public IP address, confirming internet access works end to end.](screenshots/02-browser-working-webpage.png)
 
 ## Public URL
 - **Public IP**: `3.79.1.120`
@@ -115,6 +114,8 @@ Using Nginx as a reverse proxy provides several important benefits:
 - SSL Termination: Central point to handle HTTPS (future enhancement)
 - Request Routing: Can route different paths to different services
 - Logging and Monitoring: Centralized access logs and easier monitoring
+
+This setup follows industry best practices for exposing web applications securely and efficiently.
 
 ## Troubleshooting Notes
 - Ensured the security group allowed port 80 from anywhere
